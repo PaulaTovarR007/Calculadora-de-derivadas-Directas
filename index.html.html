@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Derivadas Directas 💖</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.2/math.min.js"></script>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#09090f;
+    font-family:Arial, sans-serif;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:700px;
+    background:#111827;
+    padding:35px;
+    border-radius:25px;
+    box-shadow:
+    0 0 25px rgba(236,72,153,.35),
+    0 0 50px rgba(168,85,247,.25);
+    margin-top: 40px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:30px;
+    font-size:35px;
+    background:linear-gradient(to right,#ff71c6,#a855f7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:#1f2937;
+    color:white;
+    font-size:18px;
+    margin-bottom:20px;
+    outline:none;
+}
+
+input::placeholder{
+    color:#9ca3af;
+}
+
+button{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(to right,#ec4899,#8b5cf6);
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.02);
+    box-shadow:
+    0 0 20px rgba(236,72,153,.45),
+    0 0 40px rgba(168,85,247,.35);
+}
+
+.resultado{
+    margin-top:20px;
+    background:#0f172a;
+    padding:20px;
+    border-radius:15px;
+    line-height:2;
+    overflow-wrap:break-word;
+}
+
+/* Encabezados superiores profesionales */
+.meta-info-izq {
+    position:absolute;
+    top:20px;
+    left:20px;
+    font-size:16px;
+    font-weight:bold;
+    background:linear-gradient(to right,#c084fc,#ff71c6);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    letter-spacing: 1px;
+}
+
+.firma{
+    position:absolute;
+    top:20px;
+    right:20px;
+    font-size:16px;
+    font-weight:bold;
+    background:linear-gradient(to right,#ff71c6,#a855f7);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    opacity:.9;
+    letter-spacing:1px;
+}
+
+.procedimiento{
+    margin-top:20px;
+    background:#111827;
+    padding:20px;
+    border-radius:15px;
+    border-left:5px solid #d946ef;
+}
+
+.rosa{
+    color:#f472b6;
+    font-weight:bold;
+}
+
+.morado{
+    color:#c084fc;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sección de información escolar y créditos -->
+<div class="meta-info-izq">
+    6B Cálculo Integral 📐
+</div>
+
+<div class="firma">
+    Paula Tovar 💖
+</div>
+
+<div class="container">
+    <h1>Derivadas Directas 💖</h1>
+
+    <input
+        type="text"
+        id="funcion"
+        placeholder="Ejemplo: x^2 + sin(x)"
+    >
+
+    <button onclick="derivar()">
+        Derivar ✨
+    </button>
+
+    <div class="resultado" id="resultado">
+        Esperando función...
+    </div>
+</div>
+
+<script>
+function derivar(){
+    let funcion = document.getElementById("funcion").value.replace(/\s/g,'');
+    let resultadoDiv = document.getElementById("resultado");
+
+    try{
+        let derivada = math.derivative(funcion, 'x');
+        let derivadaTexto = derivada.toString();
+        let pasos = "";
+
+        // Casos específicos con respuestas personalizadas estéticas y detalladas
+        if(funcion == "x^2"){
+            pasos = `
+            <div class="morado">Regla de la Potencia Aplicada:</div>
+            d/dx(xⁿ) = n · xⁿ⁻¹<br><br>
+            <span class="rosa">Sustituyendo el exponente (n = 2):</span><br>
+            = 2 · x²⁻¹<br>
+            = 2x
+            `;
+        }
+        else if(funcion == "sin(x)"){
+            pasos = `
+            <div class="morado">Regla Trigonométrica Directa:</div>
+            d/dx(sin(x)) = cos(x)<br><br>
+            <span class="rosa">Análisis:</span><br>
+            La derivada de la función seno respecto a su variable directa x es algebraicamente igual a la función coseno de forma inmediata.
+            `;
+        }
+        else if(funcion == "e^x"){
+            pasos = `
+            <div class="morado">Regla Exponencial Directa:</div>
+            d/dx(e^x) = e^x<br><br>
+            <span class="rosa">Análisis:</span><br>
+            La función exponencial de base natural e posee la propiedad única de ser su propia derivada.
+            `;
+        }
+        // Fallback analítico condicional general si es otra función compleja
+        else{
+            if(funcion.includes("^")){
+                pasos += `<div class="morado">1. Análisis de Potencia:</div>Detectada potencia en la expresión. Se utiliza la regla general de derivación: <b>d/dx(xⁿ) = n·xⁿ⁻¹</b>.<br><br>`;
+            }
+            if(funcion.includes("sin")){
+                pasos += `<div class="morado">2. Análisis de Seno:</div>Se aplica el teorema directo de derivación para razones trigonométricas: <b>d/dx(sin(x)) = cos(x)</b>.<br><br>`;
+            }
+            if(funcion.includes("cos")){
+                pasos += `<div class="morado">3. Análisis de Coseno:</div>Se aplica el teorema directo de derivación para razones trigonométricas: <b>d/dx(cos(x)) = -sin(x)</b>.<br><br>`;
+            }
+            if(funcion.includes("log")){
+                pasos += `<div class="morado">4. Análisis Logarítmico:</div>Para funciones logarítmicas de base natural se utiliza el recíproco: <b>d/dx(log(x)) = 1/x</b>.<br><br>`;
+            }
+            if(funcion.includes("sqrt")){
+                pasos += `<div class="morado">5. Análisis de Radicales:</div>Se reescribe analíticamente el radical en forma de exponente fraccionario: <b>sqrt(x) = x^(1/2)</b> antes de derivar.<br><br>`;
+            }
+            if(funcion.includes("e^")){
+                pasos += `<div class="morado">6. Análisis Exponencial:</div>Se evalúa el comportamiento de la base exponencial natural donde: <b>d/dx(e^x) = e^x</b>.<br><br>`;
+            }
+            
+            if(pasos === ""){
+                pasos = `
+                1. Se identifica cada término de la función original por separado.<br><br>
+                2. Se aplican las reglas analíticas de derivación directa correspondientes.<br><br>
+                3. Se simplifican los coeficientes y exponentes resultantes.
+                `;
+            }
+        }
+
+        resultadoDiv.innerHTML = `
+        <div class="rosa">Función original:</div>
+        f(x) = ${funcion}<br><br>
+        
+        <div class="morado">Derivada Directa calculada:</div>
+        f'(x) = ${derivadaTexto}
+
+        <div class="procedimiento">
+            <div class="rosa">Procedimiento paso a paso:</div><br>
+            ${pasos}<br><br>
+            <div class="morado">Resultado final estructurado:</div><br>
+            f'(x) = ${derivadaTexto}
+        </div>
+        `;
+
+    }catch(error){
+        resultadoDiv.innerHTML = `
+        <span style="color:#fb7185;">
+            ❌ Error al procesar la expresión matemática o sintaxis de derivada inválida.
+        </span>
+        `;
+    }
+}
+</script>
+</body>
+</html>
